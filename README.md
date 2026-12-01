@@ -1,98 +1,75 @@
-# Chassis Plate CNC Program (Acrylic)
+# chassis-plate-cnc
 
-Fanuc-style G-code, a Python generator and a material-removal simulator for the **160 × 130 mm chassis / mounting plate** of a two-shaft, four-wheel training vehicle.
+![A 160 by 130 mm acrylic plate with 15 mm corner cuts, a centre slot, four side windows and two triangular cut-outs. The program takes two passes down to Z-4.2. A height-map check finds 0 mm2 gouged on the finished face.](assets/hero.svg)
 
-Part of the *Engineering Training Vehicle Design & Racing Project* at Southwest Petroleum University.
-
-<p align="center">
-  <img src="docs/code_screenshot.png" width="46%" alt="Syntax-highlighted excerpt of chassis_plate_acrylic.nc">
-  <img src="docs/preview.png" width="52%" alt="Simulated toolpaths and resulting plate">
-</p>
-
-## What is in this repo
-
-| File | Purpose |
-|---|---|
-| `chassis_plate_acrylic.nc` | The CNC mill program (Fanuc-style ISO G-code, 289 lines) |
-| `generate_chassis_plate.py` | Generates the program from the part geometry and cutting parameters (standard library only) |
-| `simulate_nc.py` | Reads the `.nc` file, simulates material removal on a height map and checks the result against the drawing |
-| `docs/` | Code screenshot and simulation preview |
+Fanuc-style G-code for the 160 by 130 mm mounting plate of a two-shaft, four-wheel training vehicle. The origin is the lower-left corner of the finished plate. The program is 289 lines. Paths are tool-centre paths, already offset, so the file does not use cutter compensation.
 
 ## The part
 
-Measured from the technical drawing. Origin `X0 Y0` is the lower-left corner of the finished plate.
+Measured from the drawing.
 
 | Feature | Geometry |
-|---|---|
-| Outline | 160 × 130 mm, four corner cuts of 15 × 15 mm |
-| Centre alignment slot | 4 × 50 mm, X78–82, Y40–90 |
-| Side windows (4×) | 12 × 6 mm at X5–17 and X143–155, Y55–61 and Y70–76 |
-| Lightening cut-outs (2×) | Triangles 40 wide × 15 high: (60,110) (100,110) (80,95) and (60,20) (100,20) (80,35) |
-| Material | Cast acrylic, 4 mm assumed (drawing allows 3–5 mm) |
+| --- | --- |
+| Outline | 160 by 130 mm, four corner cuts of 15 by 15 mm |
+| Centre slot | 4 by 50 mm, X78 to 82, Y40 to 90 |
+| Side windows | four, each 12 by 6 mm |
+| Lightening cut-outs | two triangles, 40 mm wide by 15 mm high |
+| Sheet | cast acrylic, 4 mm assumed. The drawing allows 3 to 5 mm |
 
-> The drawing labels the corners "R5", but they are drawn as straight 15 × 15 mm chamfers. The program follows the drawn geometry. Change `CHAMFER` in the generator if your design differs.
+The drawing labels the corners R5. They are drawn as straight 15 by 15 mm chamfers, and the program follows the drawing. Change `CHAMFER` in the generator if the part differs.
 
-## Machining strategy
+![Code screenshot](code_screenshot.png)
+
+## Machining
+
+![Four pieces. The plate is 160 by 130 mm. Both cutters run at 8000 rpm. Depth is Z-4.2 in two passes of 2.1 mm, about 7.5 min. The finished face is gouged 0 mm2. Corner leftovers are 18.15 mm2 against a theory of 17.61 mm2.](assets/pieces.svg)
 
 | Op | Tool | Cuts |
-|---|---|---|
-| 1 | T02, Ø3 mm single-flute carbide | Two triangles, centre slot, four side windows |
-| 2 | T01, Ø6 mm single-flute carbide | Outline, cut last so the part stays attached while internal features are machined |
+| --- | --- | --- |
+| 1 | T02, 3 mm single-flute carbide | two triangles, the centre slot, four side windows |
+| 2 | T01, 6 mm single-flute carbide | the outline, cut last so the part stays attached |
 
-- **Tool-centre paths.** Every path is already offset by the cutter radius, so no `G41`/`G42` and no radius wear offset is needed.
-- **Two depth passes** of 2.1 mm each, to Z-4.2 (4 mm sheet + 0.2 mm into the spoilboard).
-- **Ramp entry at 4°** on every feature. No straight plunging into acrylic.
-- **Climb milling.** Outline runs clockwise, internal features counter-clockwise (spindle `M03`).
-- **Triangles are cleared inside-out** in 50 % stepover rings, so no loose slug is left behind. The finishing ring is always last.
-- **Decimal points on every value**, because many Fanuc controls read `X78` as 0.078 mm.
-- Acrylic settings: air blast or mist only, no flood coolant, no dwelling in the cut.
+Both spindles are 8000 rpm. The 3 mm cutter feeds at 350 mm/min, ramp 200 mm/min. The 6 mm cutter feeds at 600 mm/min, ramp 250 mm/min. Two passes of 2.1 mm reach Z-4.2, which is the 4 mm sheet plus 0.2 mm into the spoilboard. Every feature ramps in at 4 degrees. The outline runs clockwise and the internal features run counter-clockwise, with the spindle clockwise. The triangles are cleared from the inside in rings at half the tool diameter, and the finishing ring is last. The program header estimates 7.5 min of cutting.
 
-### Cutting data (starting values, prove out on scrap)
+## Limits
 
-| Tool | Spindle | Feed | Ramp feed |
-|---|---|---|---|
-| T02 Ø3 | 8000 rpm | 350 mm/min | 200 mm/min |
-| T01 Ø6 | 8000 rpm | 600 mm/min | 250 mm/min |
+![Six limits. The corners are 15 mm chamfers, not the R5 label. Thickness is assumed 4 mm. Feeds are starting values. 0.538 mm2 is left beyond the 3 mm round cutter. The check is a height map, not a machine cut.](assets/limits.svg)
+
+`simulate_nc.py` reads only the program, cuts a 0.05 mm height map, and compares it with the drawing.
+
+| Check | Result |
+| --- | --- |
+| Finished face gouged | 0.000 mm² |
+| Plate cut through where it should stay | 0.000 mm² |
+| Scrap within 2.9 mm of the outline left uncut | 0.000 mm² |
+| Rapid XY moves below Z1 | 0 |
+| Deepest Z | -4.200 mm |
+| Max depth of cut, 3 mm and 6 mm | 2.10 mm |
+| Left in the feature corners | 18.15 mm², theory 17.61 mm² |
+| Left beyond what the 3 mm round cutter can reach | 0.538 mm² |
+
+This is a height map, not a cut on a machine. Dry-run 20 mm above the part, then single block, before cutting. Feeds depend on the machine, the cutter and the sheet. Air blast or mist only. No flood coolant, and no dwelling in the cut.
 
 ## Setup
 
-- **Work offset G54:** `X0 Y0` at the lower-left corner of the finished plate, `Z0` at the top face of the acrylic.
-- **Blank:** at least 180 × 150 mm, with the plate centred on it, on a spoilboard.
-- **Holding:** tape or clamps in the frame only. The Ø6 cutter reaches 6 mm outside the plate edge, so keep clamps at least 8 mm away.
-- **Tools:** T01 / H01 = Ø6, T02 / H02 = Ø3.
+Work offset: X0 Y0 at the lower-left corner of the finished plate, Z0 on the top face. The blank is at least 180 by 150 mm, with the plate centred, on a spoilboard. Hold it with tape or with clamps in the frame only. The 6 mm cutter reaches 6 mm outside the plate, so keep clamps at least 8 mm away. T01 is the 6 mm cutter. T02 is the 3 mm cutter. Every coordinate in the program has a decimal point.
 
-## Usage
+## Run
 
 ```bash
-pip install -r requirements.txt          # only the simulator needs numpy and matplotlib
-
-python3 generate_chassis_plate.py        # writes chassis_plate_acrylic.nc
-python3 simulate_nc.py chassis_plate_acrylic.nc docs/preview.png
+pip install -r requirements.txt
+python generate_chassis_plate.py
+python simulate_nc.py chassis_plate_acrylic.nc preview.png
 ```
 
-Part size, thickness, feature positions, feeds, speeds, depth per pass and ramp angle are constants at the top of `generate_chassis_plate.py`.
+The generator uses only the standard library. The simulator needs NumPy and Matplotlib. Part size, thickness, feeds, depth and ramp angle are constants at the top of `generate_chassis_plate.py`.
 
-## Verification
+![Simulated tool-centre paths and the resulting plate. The finished face is not gouged.](preview.png)
 
-The simulator reads only the `.nc` file, cuts a 0.05 mm height map of the blank with flat end mills, and compares the result with the drawing geometry.
+## Another controller
 
-| Check | Result |
-|---|---|
-| Finished plate surface gouged anywhere | 0.000 mm² |
-| Plate material cut through that should stay | 0.000 mm² |
-| Scrap within 2.9 mm of the outline left uncut | 0.000 mm² |
-| Rapid XY moves below Z1 | 0 |
-| Deepest Z reached | -4.200 mm |
-| Max depth of cut, Ø3 and Ø6 | 2.10 mm |
-| Left in feature corners (Ø3 corner radius) | 18.2 mm², theory 17.6 mm² |
-| Estimated cutting time | about 7.5 min |
+The file uses a Fanuc-style tool change, length offset and return to the machine home. Check those blocks before running it on another control.
 
-**This is a simulation, not a machine proof-out.** Run a dry run 20 mm above the part, then single block, before cutting. Feeds and speeds depend on your machine, cutter and sheet.
+## Licence
 
-## Adapting to another controller
-
-The program is Fanuc-style (`G43 Hxx`, `T## M06`, `G91 G28 Z0.`). Check tool change, home return and dwell conventions for Siemens, Mach3, LinuxCNC and similar controllers.
-
-## License
-
-Add a license of your choice (GitHub: *Add file → Create new file → name it `LICENSE` → Choose a license template*).
+There is no licence file in this repository.

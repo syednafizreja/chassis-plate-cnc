@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 528" role="img">
+  <title>Four pieces. Plate 160 by 130 mm. Both cutters at 8000 rpm. Depth Z-4.2. Finished face gouged 0 mm2.</title>
+  <desc>Corner leftovers are 18.15 mm2 against a round-cutter theory of 17.61 mm2. A further 0.538 mm2 is beyond the 3 mm cutter. Cutting time is about 7.5 min.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
+    </pattern>
+    <clipPath id="board"><rect width="1200" height="528" rx="22"/></clipPath>
+  </defs>
+  <style>
+    .eye { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 2.4px; }
+    .name { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 32px; }
+    .sentence { fill: #93a0b0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; }
+    .result { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 18px; }
+    .stat { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 28px; }
+    .title { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 22px; }
+    .note { fill: #93a0b0; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; }
+    .sandnote { fill: #d2c0a0; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 16px; }
+    .label { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 1.1px; }
+    .index { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 1.6px; }
+    .steel { fill: none; stroke: #7f93a3; stroke-width: 1.2; stroke-linejoin: round; }
+    .member { fill: none; stroke: #c5d0d8; stroke-width: 1.8; stroke-linejoin: round; }
+    .ridge { fill: none; stroke: #9fd8dc; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 18 280; animation: glide 5.2s linear infinite; }
+    .bead { fill: #d8f7f6; }
+    .halo { fill: #9fd8dc; opacity: 0.28; }
+    .live { fill: #9fd8dc; animation: blink 2.8s ease-in-out infinite; }
+    .scan { fill: #d8f7f6; opacity: 0.20; }
+    .sandline { fill: none; stroke: #d2c0a0; stroke-width: 1.4; stroke-linecap: round; }
+    .sandmove { fill: none; stroke: #d2c0a0; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 10 90; animation: glide 7s linear infinite; }
+    @keyframes glide { to { stroke-dashoffset: -220; } }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ridge, .live, .scan, .sandmove { animation: none; }
+      .mover { display: none; }
+    }</style>
+  
+    <g clip-path="url(#board)">
+    <rect width="1200" height="528" fill="#07090f"/>
+    <rect width="1200" height="528" fill="url(#grid)"/>
+    <path d="M28 28 H72 M28 28 V72 M1172 28 H1128 M1172 28 V72 M28 500 H72 M28 500 V456 M1172 500 H1128 M1172 500 V456" fill="none" stroke="#314458" stroke-width="1"/>
+    <circle class="live" cx="36" cy="36" r="3.2"/>
+    <text class="eye" x="48" y="40">FOUR PIECES</text>
+    <circle class="mover" r="3.2" cy="48" fill="#9fd8dc"><animate attributeName="cx" dur="16s" repeatCount="indefinite" values="159;159;453;453;747;747;1041;1041;159" keyTimes="0;0.20;0.26;0.45;0.51;0.70;0.76;0.95;1"/></circle>
+    <g transform="translate(20 56)">
+      <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
+      <text class="index" x="18.0" y="36.0">01</text>
+      <text class="title" x="18.0" y="72.0">Plate</text>
+      <text class="stat" x="18.0" y="114.0">160 x 130</text>
+      <text class="note" x="18.0" y="140.0">mm, finished</text>
+      <path d="M 122.1 262.0 L 125.9 262.0 L 125.9 214.5 L 122.1 214.5 Z" class="steel"/>
+      <path d="M 52.8 247.8 L 64.2 247.8 L 64.2 242.1 L 52.8 242.1 Z" class="steel"/>
+      <path d="M 52.8 233.5 L 64.2 233.5 L 64.2 227.8 L 52.8 227.8 Z" class="steel"/>
+      <path d="M 183.8 247.8 L 195.2 247.8 L 195.2 242.1 L 183.8 242.1 Z" class="steel"/>
+      <path d="M 183.8 233.5 L 195.2 233.5 L 195.2 227.8 L 183.8 227.8 Z" class="steel"/>
+      <path d="M 105.0 195.5 L 143.0 195.5 L 124.0 209.8 Z" class="steel"/>
+      <path d="M 105.0 281.0 L 143.0 281.0 L 124.0 266.8 Z" class="steel"/>
+      <path id="mini" d="M 62.2 300.0 L 185.8 300.0 L 200.0 285.8 L 200.0 190.8 L 185.8 176.5 L 62.2 176.5 L 48.0 190.8 L 48.0 285.8 Z" class="member"/>
+      <path d="M 62.2 300.0 L 185.8 300.0 L 200.0 285.8 L 200.0 190.8 L 185.8 176.5 L 62.2 176.5 L 48.0 190.8 L 48.0 285.8 Z" class="ridge"/>
+      <text class="note" x="18.0" y="328.0">corners 15 mm</text>
+      <text class="note" x="18.0" y="356.0">sheet 4 mm</text>
+      <text class="sandnote" x="18.0" y="384.0" fill="#d2c0a0">drawn chamfers, label R5</text>
+    </g>
+    <g transform="translate(314 56)">
+      <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
+      <text class="index" x="18.0" y="36.0">02</text>
+      <text class="title" x="18.0" y="72.0">Cutters</text>
+      <text class="stat" x="18.0" y="114.0">8000 rpm</text>
+      <text class="note" x="18.0" y="140.0">both tools</text>
+      <circle cx="72" cy="200" r="22" fill="none" stroke="#7f93a3" stroke-width="1.4"/>
+      <circle cx="190" cy="208" r="44" fill="none" stroke="#c5d0d8" stroke-width="1.6"/>
+      <text class="label" x="72.0" y="168.0" text-anchor="middle">3 mm</text>
+      <text class="label" x="190.0" y="156.0" text-anchor="middle">6 mm</text>
+      <circle class="bead mover" r="3"><animate attributeName="cx" values="72;72;190;190;72" keyTimes="0;0.35;0.5;0.85;1" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="200;200;208;208;200" keyTimes="0;0.35;0.5;0.85;1" dur="6s" repeatCount="indefinite"/></circle>
+      <text class="note" x="18.0" y="328.0">3 mm at 350 mm/min</text>
+      <text class="note" x="18.0" y="356.0">6 mm at 600 mm/min</text>
+      <text class="sandnote" x="18.0" y="384.0" fill="#d2c0a0">starting feeds</text>
+    </g>
+    <g transform="translate(608 56)">
+      <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
+      <text class="index" x="18.0" y="36.0">03</text>
+      <text class="title" x="18.0" y="72.0">Depth</text>
+      <text class="stat" x="18.0" y="114.0">Z-4.2</text>
+      <text class="note" x="18.0" y="140.0">two passes</text>
+      <path d="M82 168 V258" class="steel"/>
+      <text class="label" x="96.0" y="176.0">Z0</text>
+      <text class="label" x="96.0" y="262.0">Z-4.2</text>
+      <circle class="bead mover" r="3" cx="82"><animate attributeName="cy" values="168;168;258;258;168" keyTimes="0;0.2;0.55;0.8;1" dur="5s" repeatCount="indefinite"/></circle>
+      <text class="note" x="18.0" y="328.0">2.1 mm a pass</text>
+      <text class="note" x="18.0" y="356.0">about 7.5 min</text>
+      <text class="sandnote" x="18.0" y="384.0" fill="#d2c0a0">0.2 mm into the board</text>
+    </g>
+    <g transform="translate(902 56)">
+      <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
+      <text class="index" x="18.0" y="36.0">04</text>
+      <text class="title" x="18.0" y="72.0">Height map</text>
+      <text class="stat" x="18.0" y="114.0">0 mm2</text>
+      <text class="note" x="18.0" y="140.0">gouged on the face</text>
+      <text class="note" x="18.0" y="188.0">gouge  0.000 mm2</text>
+      <text class="note" x="18.0" y="216.0">through  0.000 mm2</text>
+      <text class="note" x="18.0" y="244.0">scrap  0.000 mm2</text>
+      <circle class="bead mover" r="3" cx="214"><animate attributeName="cy" values="184;184;212;212;240;240;184" keyTimes="0;0.22;0.32;0.52;0.62;0.88;1" dur="6s" repeatCount="indefinite"/></circle>
+      <text class="note" x="18.0" y="328.0">corners 18.15 mm2</text>
+      <text class="note" x="18.0" y="356.0">theory 17.61 mm2</text>
+      <text class="sandnote" x="18.0" y="384.0" fill="#d2c0a0">0.538 mm2 beyond the cutter</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="527" rx="22" fill="none" stroke="#243246"/>
+</svg>
